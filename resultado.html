@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1cd">
+  <title>Tu resultado · Sorteo Secreto</title>
+  <link rel="stylesheet" href="styles.css?v=prueba-privada">
+</head>
+<body>
+  <header class="top"><span class="brand"><span aria-hidden="true">✦</span> Edición familiar</span></header>
+  <main>
+    <section class="hero" aria-label="Portada">
+      <span class="spark spark-one" aria-hidden="true">✦</span>
+      <span class="spark spark-two" aria-hidden="true">✧</span>
+      <span class="spark spark-three" aria-hidden="true">✦</span>
+      <h1>Sorteo<br><em>Secreto</em></h1>
+      <div class="hero-emblem" aria-hidden="true"></div>
+    </section>
+    <section class="desk" aria-labelledby="title">
+      <div class="panel">
+        <span class="seal" aria-hidden="true">✦</span>
+        <h2 id="title">Tu resultado</h2>
+        <p class="intro">Abre tu resultado para ver a quién le toca recibir tu regalo.</p>
+        <form id="demo-form">
+          <button id="join" type="submit" disabled>Ver quién me tocó <span aria-hidden="true">↗</span></button>
+          <p class="status" id="participation-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <dialog id="result" aria-labelledby="result-name">
+    <button class="close" type="button" aria-label="Cerrar">×</button>
+    <div class="reveal-content">
+      <p class="eyebrow">Te tocó</p>
+      <div class="portrait-stage">
+        <div class="comic-burst" aria-hidden="true"></div>
+        <div class="portrait"><img id="result-photo" alt=""></div>
+        <div class="comic-hit" aria-hidden="true"><span id="result-word"></span></div>
+      </div>
+      <h2 id="result-name"></h2>
+      <button id="audio-toggle" type="button" style="margin-top:12px;padding:7px 14px;border:2px solid #23162e;background:#ffdf49;color:#23162e;font-weight:800">Pausar audio</button>
+      <audio id="demo-track" hidden></audio>
+    </div>
+  </dialog>
+<script type="module" src="resultado.mjs"></script>
+</body>
+</html>
