@@ -1,4 +1,5 @@
 import { normalize, register, validateCard, draw, reveal } from './draw.mjs';
+import { comicWord, connectMotionControl } from './comic.mjs';
 
 const $ = selector => document.querySelector(selector);
 const storageKey = name => `regalo-secreto:v1:${normalize(name)}`;
@@ -195,10 +196,13 @@ submit('#reveal-form', async () => {
 });
 
 const dialog = $('#result');
+connectMotionControl(dialog);
 function showResult({ name, photo }, demo = false) {
-  $('#result-label').textContent = demo ? 'Así se verá tu sorpresa' : 'Tu regalo es para';
+  dialog.classList.toggle('demo-result', demo);
+  $('#result-label').textContent = demo ? 'Así se verá tu resultado' : 'Te tocó';
   $('#result-name').textContent = name;
-  $('#result-caption').textContent = demo ? 'Aquí aparecerá la foto de tu familiar.' : 'Que quede entre tú y el regalo.';
+  $('#result-word').textContent = comicWord(name);
+  $('#result-caption').textContent = demo ? 'Vista de prueba del sorteo.' : 'Este resultado es solo para ti.';
   const image = $('#result-photo');
   if (photo) image.src = photo;
   image.alt = photo ? `Foto de ${name}` : '';
@@ -217,9 +221,31 @@ function showResult({ name, photo }, demo = false) {
   dialog.showModal();
 }
 
-$('#demo').addEventListener('click', () => showResult({ name: 'Sofía' }, true));
+const demoTrack = $('#demo-track');
+let demoPhotoURL;
+let demoAudioURL;
+submit('#demo-form', async form => {
+  const photo = $('#demo-photo').files[0];
+  const audio = $('#demo-audio').files[0];
+  if (photo) demoPhotoURL = URL.createObjectURL(photo);
+  demoTrack.hidden = !audio;
+  if (audio) {
+    demoAudioURL = URL.createObjectURL(audio);
+    demoTrack.src = demoAudioURL;
+    try { await demoTrack.play(); }
+    catch { status(form, 'El audio no inició. Prueba otro archivo o usa el reproductor.', true); }
+  }
+  showResult({ name: 'Sofía', photo: demoPhotoURL }, true);
+});
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
+  demoTrack.pause();
+  demoTrack.removeAttribute('src');
+  demoTrack.load();
+  demoTrack.hidden = true;
+  if (demoPhotoURL) URL.revokeObjectURL(demoPhotoURL);
+  if (demoAudioURL) URL.revokeObjectURL(demoAudioURL);
+  demoPhotoURL = demoAudioURL = undefined;
   $('#result-photo').removeAttribute('src');
   $('#result-name').textContent = '';
 });

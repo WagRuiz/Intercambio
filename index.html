@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf5e8">
-  <title>Regalo Secreto · Intercambio familiar</title>
+  <title>Sorteo Secreto · Sorteo familiar</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.mjs" type="module"></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#revelar"><span aria-hidden="true">✦</span> Regalo Secreto</a>
+    <a class="brand" href="#revelar"><span aria-hidden="true">✦</span> Sorteo Secreto</a>
     <nav aria-label="Intercambio">
       <a href="#registro">Inscribirme</a>
       <a href="#organizar">Organizar</a>
@@ -22,15 +22,14 @@
       <span class="spark spark-two" aria-hidden="true">✧</span>
       <span class="spark spark-three" aria-hidden="true">✦</span>
       <p class="eyebrow">La familia se reúne</p>
-      <h1>Regalo<br><em>Secreto</em></h1>
-      <div class="gift" aria-hidden="true"><i></i><b></b></div>
-      <p class="hero-caption">Un regalo. Una sorpresa.</p>
+      <h1>Sorteo<br><em>Secreto</em></h1>
+      <div class="hero-emblem" aria-hidden="true">✦</div>
     </section>
     <section class="desk" aria-label="Tu intercambio">
       <section id="revelar" class="panel">
         <span class="seal" aria-hidden="true">✦</span>
         <h2>¿A quién te tocó?</h2>
-        <p class="intro">Escribe el nombre que usaste al inscribirte y abre tu regalo.</p>
+        <p class="intro">Escribe el nombre que usaste al inscribirte para ver tu resultado.</p>
         <form id="reveal-form">
           <label for="reveal-name">Tu nombre</label>
           <input id="reveal-name" required maxlength="80" placeholder="Ej. Sofía" autocomplete="name">
@@ -39,10 +38,20 @@
             <label for="reveal-key">Carga tu archivo de llave privada</label>
             <input id="reveal-key" type="file" accept=".json,application/json">
           </details>
-          <button>Abrir mi regalo <span aria-hidden="true">↗</span></button>
+          <button>Ver quién me tocó <span aria-hidden="true">↗</span></button>
           <p class="status" role="status"></p>
         </form>
-        <button class="link demo" id="demo" type="button">Probar la animación</button>
+        <details class="demo">
+          <summary>Probar la animación</summary>
+          <form id="demo-form">
+            <label for="demo-photo">Foto de prueba (opcional)</label>
+            <input id="demo-photo" type="file" accept="image/*">
+            <label for="demo-audio">Audio de prueba (opcional)</label>
+            <input id="demo-audio" type="file" accept="audio/*,.mp3,.m4a,.wav">
+            <button>▶ Reproducir demo</button>
+            <p class="status" role="status"></p>
+          </form>
+        </details>
       </section>
       <section id="registro" class="panel" hidden>
         <span class="seal" aria-hidden="true">✦</span>
@@ -87,10 +96,16 @@
     <button class="close" type="button" aria-label="Cerrar">×</button>
     <div class="confetti" aria-hidden="true"></div>
     <div class="reveal-content">
-      <p class="eyebrow" id="result-label">Tu regalo es para</p>
-      <div class="portrait"><img id="result-photo" alt="" hidden><span aria-hidden="true">✦</span></div>
+      <p class="eyebrow" id="result-label">Te tocó</p>
+      <div class="portrait-stage">
+        <div class="comic-burst" aria-hidden="true"></div>
+        <div class="portrait"><img id="result-photo" alt="" hidden><span aria-hidden="true">✦</span></div>
+        <div class="comic-hit" aria-hidden="true"><span id="result-word"></span></div>
+      </div>
       <h2 id="result-name"></h2>
-      <p id="result-caption">Que quede entre tú y el regalo.</p>
+      <p id="result-caption">Este resultado es solo para ti.</p>
+      <button class="motion-control" type="button">Pausar rótulo</button>
+      <audio id="demo-track" controls hidden aria-label="Audio de prueba"></audio>
     </div>
   </dialog>
 </body>
