@@ -66,6 +66,14 @@ details label { display: block; margin-top: 8px; }
 .demo { margin-top: 16px; }
 .demo summary { padding: 7px 10px; border: 2px solid var(--ink); background: #eadbff; color: var(--ink); font-weight: 800; }
 .demo form { margin-top: 10px; }
+#demo-form { margin-top: 19px; }
+.comic-select { position: relative; box-shadow: 4px 4px var(--ink); transform: skew(-3deg); }
+.comic-select select { display: block; min-height: 52px; appearance: none; padding: 10px 58px 10px 13px; border: 3px solid var(--ink); background: #eadbff; color: var(--ink); font-size: 1.05rem; font-weight: 850; cursor: pointer; }
+.comic-select select:hover { background: #f2e6ff; }
+.comic-select select:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.comic-select::before, .comic-select::after { content: ''; position: absolute; pointer-events: none; }
+.comic-select::before { inset: 3px 3px 3px auto; width: 45px; border-left: 3px solid var(--ink); background: var(--pink); }
+.comic-select::after { top: 50%; right: 20px; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: translateY(-70%) rotate(45deg); }
 .downloads { display: grid; gap: 10px; margin-top: 16px; }
 .downloads a { color: var(--red); font-weight: 650; }
 small { display: block; color: var(--muted); }

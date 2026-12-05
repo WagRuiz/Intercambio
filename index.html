@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf5e8">
-  <title>Sorteo Secreto · Sorteo familiar</title>
-  <link rel="stylesheet" href="styles.css?v=historieta">
-  <script src="demo.mjs" type="module"></script>
+  <title>Sorteo Secreto</title>
+  <link rel="stylesheet" href="styles.css?v=prueba-privada">
+  <script src="demo.mjs?v=prueba-privada" type="module"></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="./"><span aria-hidden="true">✦</span> Sorteo Secreto</a>
+    <a class="brand" href="./"><span aria-hidden="true">✦</span> Inicio</a>
   </header>
   <main>
     <section class="hero" aria-label="Intercambio familiar">
       <span class="spark spark-one" aria-hidden="true">✦</span>
       <span class="spark spark-two" aria-hidden="true">✧</span>
       <span class="spark spark-three" aria-hidden="true">✦</span>
-      <p class="eyebrow">Sorteo familiar</p>
+      <p class="eyebrow">Edición familiar</p>
       <h1>Sorteo<br><em>Secreto</em></h1>
       <div class="hero-emblem" aria-hidden="true"></div>
     </section>
@@ -25,23 +25,18 @@
       <div class="panel">
         <span class="seal" aria-hidden="true">✦</span>
         <h2 id="demo-heading">Prueba la animación</h2>
-        <p class="intro">Elige a una persona para ver su entrada de cómic.</p>
         <form id="demo-form">
-          <label for="demo-name">Persona</label>
-          <select id="demo-name" required>
-            <option value="">Elige un nombre</option>
-            <option>Gilberth</option><option>Juani</option><option>Osva</option>
-            <option>Paz</option><option>Jefry</option><option>Raque</option>
-            <option>Wag</option><option>Key</option><option>Matteo</option>
-          </select>
-          <button>Reproducir <span aria-hidden="true">▶</span></button>
-          <details class="demo">
-            <summary>Usar una foto o un audio de este dispositivo</summary>
-            <label for="demo-photo">Foto de prueba</label>
-            <input id="demo-photo" type="file" accept="image/*">
-            <label for="demo-audio">Audio de prueba</label>
-            <input id="demo-audio" type="file" accept="audio/*,.mp3,.m4a,.wav">
-          </details>
+          <label for="demo-name">¿A quién quieres ver?</label>
+          <div class="comic-select">
+            <select id="demo-name" required>
+              <option value="" disabled selected>Elige un nombre</option>
+              <option>Gilberth</option><option>Juani</option><option>Osva</option>
+              <option>Paz</option><option>Jefry</option><option>Raque</option>
+              <option>Wag</option><option>Key</option><option>Matteo</option>
+            </select>
+          </div>
+          <button disabled>Reproducir <span aria-hidden="true">▶</span></button>
+          <p class="status" id="setup-status" role="status"></p>
         </form>
       </div>
     </section>
