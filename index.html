@@ -6,104 +6,57 @@
   <meta name="theme-color" content="#faf5e8">
   <title>Sorteo Secreto · Sorteo familiar</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.mjs" type="module"></script>
+  <script src="demo.mjs" type="module"></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#revelar"><span aria-hidden="true">✦</span> Sorteo Secreto</a>
-    <nav aria-label="Intercambio">
-      <a href="#registro">Inscribirme</a>
-      <a href="#organizar">Organizar</a>
-    </nav>
+    <a class="brand" href="./"><span aria-hidden="true">✦</span> Sorteo Secreto</a>
   </header>
   <main>
     <section class="hero" aria-label="Intercambio familiar">
       <span class="spark spark-one" aria-hidden="true">✦</span>
       <span class="spark spark-two" aria-hidden="true">✧</span>
       <span class="spark spark-three" aria-hidden="true">✦</span>
-      <p class="eyebrow">La familia se reúne</p>
+      <p class="eyebrow">Sorteo familiar</p>
       <h1>Sorteo<br><em>Secreto</em></h1>
-      <div class="hero-emblem" aria-hidden="true">✦</div>
+      <div class="hero-emblem" aria-hidden="true"></div>
     </section>
-    <section class="desk" aria-label="Tu intercambio">
-      <section id="revelar" class="panel">
+    <section class="desk" aria-labelledby="demo-heading">
+      <div class="panel">
         <span class="seal" aria-hidden="true">✦</span>
-        <h2>¿A quién te tocó?</h2>
-        <p class="intro">Escribe el nombre que usaste al inscribirte para ver tu resultado.</p>
-        <form id="reveal-form">
-          <label for="reveal-name">Tu nombre</label>
-          <input id="reveal-name" required maxlength="80" placeholder="Ej. Sofía" autocomplete="name">
-          <details>
-            <summary>¿Estás en otro dispositivo?</summary>
-            <label for="reveal-key">Carga tu archivo de llave privada</label>
-            <input id="reveal-key" type="file" accept=".json,application/json">
-          </details>
-          <button>Ver quién me tocó <span aria-hidden="true">↗</span></button>
-          <p class="status" role="status"></p>
-        </form>
-        <details class="demo">
-          <summary>Probar la animación</summary>
-          <form id="demo-form">
-            <label for="demo-photo">Foto de prueba (opcional)</label>
+        <h2 id="demo-heading">Prueba la animación</h2>
+        <p class="intro">Elige a una persona para ver su entrada de cómic.</p>
+        <form id="demo-form">
+          <label for="demo-name">Persona</label>
+          <select id="demo-name" required>
+            <option value="">Elige un nombre</option>
+            <option>Gilberth</option><option>Juani</option><option>Osva</option>
+            <option>Paz</option><option>Jefry</option><option>Raque</option>
+            <option>Wag</option><option>Key</option><option>Matteo</option>
+          </select>
+          <button>Reproducir <span aria-hidden="true">▶</span></button>
+          <details class="demo">
+            <summary>Usar una foto o un audio de este dispositivo</summary>
+            <label for="demo-photo">Foto de prueba</label>
             <input id="demo-photo" type="file" accept="image/*">
-            <label for="demo-audio">Audio de prueba (opcional)</label>
+            <label for="demo-audio">Audio de prueba</label>
             <input id="demo-audio" type="file" accept="audio/*,.mp3,.m4a,.wav">
-            <button>▶ Reproducir demo</button>
-            <p class="status" role="status"></p>
-          </form>
-        </details>
-      </section>
-      <section id="registro" class="panel" hidden>
-        <span class="seal" aria-hidden="true">✦</span>
-        <h2>Inscríbete</h2>
-        <p class="intro">Usa un nombre que tu familia reconozca y agrega una foto tuya.</p>
-        <form id="register-form">
-          <label for="register-name">Tu nombre</label>
-          <input id="register-name" required maxlength="80" placeholder="Ej. Sofía" autocomplete="name">
-          <label for="register-photo">Tu foto</label>
-          <input id="register-photo" type="file" accept="image/*" required>
-          <button>Crear mi inscripción <span aria-hidden="true">↗</span></button>
-          <p class="status" role="status"></p>
+          </details>
         </form>
-        <div class="downloads" id="registration-files" hidden>
-          <div><a id="card-link">Descargar inscripción</a><small>Envía este archivo a quien organiza.</small></div>
-          <div><a id="key-link">Descargar llave privada</a><small>Guárdala para recuperar tu resultado. Es solo para ti.</small></div>
-        </div>
-      </section>
-      <section id="organizar" class="panel" hidden>
-        <span class="seal" aria-hidden="true">✦</span>
-        <h2>Prepara el sorteo</h2>
-        <p class="intro">Reúne las inscripciones de tu familia, incluida la tuya si participas.</p>
-        <form id="draw-form">
-          <label for="entries">Archivos de inscripción</label>
-          <input id="entries" type="file" accept=".json,application/json" multiple required>
-          <fieldset id="couples" hidden>
-            <legend>Parejas que se excluyen entre sí</legend>
-            <div id="pair-list"></div>
-            <button class="link" id="add-pair" type="button">+ Agregar pareja</button>
-          </fieldset>
-          <button>Generar sorteo cifrado <span aria-hidden="true">↗</span></button>
-          <p class="status" role="status"></p>
-        </form>
-        <div class="downloads" id="draw-download" hidden>
-          <div><a id="draw-link">Descargar sorteo.json</a><small>Publica este archivo en la raíz del sitio para abrir el intercambio.</small></div>
-        </div>
-      </section>
+      </div>
     </section>
   </main>
-  <footer>✦ Hecho para compartir en familia</footer>
   <dialog id="result" aria-labelledby="result-name">
     <button class="close" type="button" aria-label="Cerrar">×</button>
-    <div class="confetti" aria-hidden="true"></div>
     <div class="reveal-content">
-      <p class="eyebrow" id="result-label">Te tocó</p>
+      <p class="eyebrow">Vista de prueba</p>
       <div class="portrait-stage">
         <div class="comic-burst" aria-hidden="true"></div>
         <div class="portrait"><img id="result-photo" alt="" hidden><span aria-hidden="true">✦</span></div>
         <div class="comic-hit" aria-hidden="true"><span id="result-word"></span></div>
       </div>
       <h2 id="result-name"></h2>
-      <p id="result-caption">Este resultado es solo para ti.</p>
+      <p class="status" id="demo-status" role="status"></p>
       <button class="motion-control" type="button">Pausar rótulo</button>
       <audio id="demo-track" controls hidden aria-label="Audio de prueba"></audio>
     </div>
