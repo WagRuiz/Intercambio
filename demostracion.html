@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1cd">
+  <title>Demostración familiar</title>
+  <link rel="stylesheet" href="styles.css?v=prueba-privada">
+</head>
+<body>
+  <header class="top"><span class="brand"><span aria-hidden="true">✦</span> Edición familiar</span></header>
+  <main>
+    <section class="hero" aria-label="Portada">
+      <span class="spark spark-one" aria-hidden="true">✦</span>
+      <span class="spark spark-two" aria-hidden="true">✧</span>
+      <span class="spark spark-three" aria-hidden="true">✦</span>
+      <h1>Sorteo<br><em>Secreto</em></h1>
+      <div class="hero-emblem" aria-hidden="true"></div>
+    </section>
+    <section class="desk" aria-labelledby="title">
+      <div class="panel">
+        <span class="seal" aria-hidden="true">✦</span>
+        <h2 id="title">Tu invitación</h2>
+        <p class="intro">Confirma tu invitación para ver cómo funciona.</p>
+        <form id="demo-form">
+          <button id="join" type="submit" disabled>Soy yo <span aria-hidden="true">↗</span></button>
+          <p class="status" id="participation-status" role="status"></p>
+        </form>
+        <button class="link demo" id="restart" type="button" hidden>Reiniciar demostración</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="result" aria-labelledby="result-name">
+    <button class="close" type="button" aria-label="Cerrar">×</button>
+    <div class="reveal-content">
+      <p class="eyebrow">Te tocó</p>
+      <div class="portrait-stage">
+        <div class="comic-burst" aria-hidden="true"></div>
+        <div class="portrait"><img id="result-photo" alt=""></div>
+        <div class="comic-hit" aria-hidden="true"><span id="result-word"></span></div>
+      </div>
+      <h2 id="result-name"></h2>
+      <button class="motion-control" type="button">Pausar rótulo</button>
+      <audio id="demo-track" controls hidden aria-label="Audio de la animación"></audio>
+    </div>
+  </dialog>
+<script type="module">
+import { comicWord, connectMotionControl } from './comic.mjs';
+
+const $ = selector => document.querySelector(selector);
+const form = $('#demo-form');
+const button = $('#join');
+const status = $('#participation-status');
+const restart = $('#restart');
+const dialog = $('#result');
+const audio = $('#demo-track');
+const name = 'Wag';
+let media;
+let confirmed = false;
+
+connectMotionControl(dialog);
+
+async function loadMedia() {
+  const access = new URLSearchParams(location.hash.slice(1)).get('familia');
+  if (!/^[A-Za-z0-9_-]{43}$/.test(access ?? '')) {
+    status.textContent = 'Abre el enlace completo de la demostración.';
+    return;
+  }
+  status.textContent = 'Cargando la demostración…';
+  try {
+    const bytes = Uint8Array.from(atob(access.replace(/-/g, '+').replace(/_/g, '/') + '='), character => character.charCodeAt(0));
+    const key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);
+    const response = await fetch('./familia-cifrada.bin');
+    if (!response.ok) throw new Error();
+    const packet = new Uint8Array(await response.arrayBuffer());
+    const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: packet.slice(0, 12) }, key, packet.slice(12));
+    media = JSON.parse(new TextDecoder().decode(plaintext));
+    if (!media.photos?.[name] || !media.audio) throw new Error();
+    button.disabled = false;
+    status.textContent = '';
+  } catch { status.textContent = 'No se pudo cargar la demostración. Reabre el enlace completo.'; }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!media) return;
+  if (!confirmed) {
+    confirmed = true;
+    button.textContent = 'Ver quién me tocó';
+    restart.hidden = false;
+    return;
+  }
+  const photo = $('#result-photo');
+  photo.src = media.photos[name];
+  photo.alt = 'Foto de Wag';
+  $('#result-name').textContent = name;
+  $('#result-word').textContent = comicWord(name);
+  audio.src = media.audio;
+  audio.hidden = false;
+  void audio.play().catch(() => {});
+  dialog.showModal();
+});
+
+restart.addEventListener('click', () => {
+  confirmed = false;
+  button.textContent = 'Soy yo';
+  restart.hidden = true;
+  button.focus();
+});
+dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => {
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
+  $('#result-photo').removeAttribute('src');
+  $('#result-name').textContent = '';
+});
+void loadMedia();
+</script>
+</body>
+</html>
