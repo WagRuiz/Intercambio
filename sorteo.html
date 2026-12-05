@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1cd">
+  <title>El sorteo familiar</title>
+  <link rel="stylesheet" href="styles.css?v=prueba-privada">
+  <script type="module" src="sorteo.mjs"></script>
+</head>
+<body>
+  <header class="top"><span class="brand"><span aria-hidden="true">✦</span> Edición familiar</span></header>
+  <main>
+    <section class="hero" aria-label="Portada">
+      <span class="spark spark-one" aria-hidden="true">✦</span>
+      <span class="spark spark-two" aria-hidden="true">✧</span>
+      <span class="spark spark-three" aria-hidden="true">✦</span>
+      <h1>Sorteo<br><em>Secreto</em></h1>
+      <div class="hero-emblem" aria-hidden="true"></div>
+    </section>
+    <section class="desk" aria-labelledby="title">
+      <div class="panel">
+        <span class="seal" aria-hidden="true">✦</span>
+        <h2 id="title">Tu participación</h2>
+        <form id="demo-form">
+          <label for="demo-name">¿Cuál es tu nombre?</label>
+          <div class="comic-select">
+            <select id="demo-name" required>
+              <option value="" disabled selected>Elige tu nombre</option>
+              <option>Gilberth</option><option>Juani</option><option>Osva</option>
+              <option>Paz</option><option>Jefry</option><option>Raque</option>
+              <option>Wag</option><option>Key</option><option>Matteo</option>
+            </select>
+          </div>
+          <button id="join">Crear mi llave <span aria-hidden="true">↗</span></button>
+          <p class="status" id="participation-status" role="status"></p>
+        </form>
+        <div class="downloads" id="downloads" hidden>
+          <div><a id="registration">Descargar mi inscripción</a><small>Envía este archivo por chat a quien organiza.</small></div>
+          <div><a id="backup">Guardar copia de mi llave</a><small>Guárdala para ti. La necesitarás si cambias de navegador.</small></div>
+        </div>
+        <details class="demo" id="restore">
+          <summary>Ya tengo mi llave</summary>
+          <label for="key-file">Abre tu archivo de respaldo</label>
+          <input id="key-file" type="file" accept=".json,application/json">
+        </details>
+      </div>
+    </section>
+  </main>
+  <dialog id="result" aria-labelledby="result-name">
+    <button class="close" type="button" aria-label="Cerrar">×</button>
+    <div class="reveal-content">
+      <p class="eyebrow">Te tocó</p>
+      <div class="portrait-stage">
+        <div class="comic-burst" aria-hidden="true"></div>
+        <div class="portrait"><img id="result-photo" alt=""></div>
+        <div class="comic-hit" aria-hidden="true"><span id="result-word"></span></div>
+      </div>
+      <h2 id="result-name"></h2>
+      <button class="motion-control" type="button">Pausar rótulo</button>
+      <audio id="demo-track" controls hidden aria-label="Audio de la animación"></audio>
+    </div>
+  </dialog>
+</body>
+</html>
