@@ -40,12 +40,12 @@
         <div class="comic-hit" aria-hidden="true"><span id="result-word"></span></div>
       </div>
       <h2 id="result-name"></h2>
-      <button class="motion-control" type="button">Pausar rótulo</button>
-      <audio id="demo-track" controls hidden aria-label="Audio de la animación"></audio>
+      <button id="audio-toggle" type="button" style="margin-top:12px;padding:7px 14px;border:2px solid #23162e;background:#ffdf49;color:#23162e;font-weight:800">Pausar audio</button>
+      <audio id="demo-track" hidden></audio>
     </div>
   </dialog>
 <script type="module">
-import { comicWord, connectMotionControl } from './comic.mjs';
+import { comicWord } from './comic.mjs';
 
 const $ = selector => document.querySelector(selector);
 const form = $('#demo-form');
@@ -54,11 +54,22 @@ const status = $('#participation-status');
 const restart = $('#restart');
 const dialog = $('#result');
 const audio = $('#demo-track');
+const audioToggle = $('#audio-toggle');
 const name = 'Wag';
 let media;
 let confirmed = false;
 
-connectMotionControl(dialog);
+function updateAudioToggle() {
+  audioToggle.textContent = audio.paused ? 'Reanudar audio' : 'Pausar audio';
+}
+
+audio.addEventListener('play', updateAudioToggle);
+audio.addEventListener('pause', updateAudioToggle);
+audio.addEventListener('ended', updateAudioToggle);
+audioToggle.addEventListener('click', () => {
+  if (audio.paused) void audio.play().catch(() => {});
+  else audio.pause();
+});
 
 async function loadMedia() {
   const access = new URLSearchParams(location.hash.slice(1)).get('familia');
@@ -96,8 +107,7 @@ form.addEventListener('submit', event => {
   $('#result-name').textContent = name;
   $('#result-word').textContent = comicWord(name);
   audio.src = media.audio;
-  audio.hidden = false;
-  void audio.play().catch(() => {});
+  void audio.play().catch(updateAudioToggle);
   dialog.showModal();
 });
 
