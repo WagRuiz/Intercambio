@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf5e8">
+  <title>Regalo Secreto · Intercambio familiar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.mjs" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#revelar"><span aria-hidden="true">✦</span> Regalo Secreto</a>
+    <nav aria-label="Intercambio">
+      <a href="#registro">Inscribirme</a>
+      <a href="#organizar">Organizar</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="Intercambio familiar">
+      <span class="spark spark-one" aria-hidden="true">✦</span>
+      <span class="spark spark-two" aria-hidden="true">✧</span>
+      <span class="spark spark-three" aria-hidden="true">✦</span>
+      <p class="eyebrow">La familia se reúne</p>
+      <h1>Regalo<br><em>Secreto</em></h1>
+      <div class="gift" aria-hidden="true"><i></i><b></b></div>
+      <p class="hero-caption">Un regalo. Una sorpresa.</p>
+    </section>
+    <section class="desk" aria-label="Tu intercambio">
+      <section id="revelar" class="panel">
+        <span class="seal" aria-hidden="true">✦</span>
+        <h2>¿A quién te tocó?</h2>
+        <p class="intro">Escribe el nombre que usaste al inscribirte y abre tu regalo.</p>
+        <form id="reveal-form">
+          <label for="reveal-name">Tu nombre</label>
+          <input id="reveal-name" required maxlength="80" placeholder="Ej. Sofía" autocomplete="name">
+          <details>
+            <summary>¿Estás en otro dispositivo?</summary>
+            <label for="reveal-key">Carga tu archivo de llave privada</label>
+            <input id="reveal-key" type="file" accept=".json,application/json">
+          </details>
+          <button>Abrir mi regalo <span aria-hidden="true">↗</span></button>
+          <p class="status" role="status"></p>
+        </form>
+        <button class="link demo" id="demo" type="button">Probar la animación</button>
+      </section>
+      <section id="registro" class="panel" hidden>
+        <span class="seal" aria-hidden="true">✦</span>
+        <h2>Inscríbete</h2>
+        <p class="intro">Usa un nombre que tu familia reconozca y agrega una foto tuya.</p>
+        <form id="register-form">
+          <label for="register-name">Tu nombre</label>
+          <input id="register-name" required maxlength="80" placeholder="Ej. Sofía" autocomplete="name">
+          <label for="register-photo">Tu foto</label>
+          <input id="register-photo" type="file" accept="image/*" required>
+          <button>Crear mi inscripción <span aria-hidden="true">↗</span></button>
+          <p class="status" role="status"></p>
+        </form>
+        <div class="downloads" id="registration-files" hidden>
+          <div><a id="card-link">Descargar inscripción</a><small>Envía este archivo a quien organiza.</small></div>
+          <div><a id="key-link">Descargar llave privada</a><small>Guárdala para recuperar tu resultado. Es solo para ti.</small></div>
+        </div>
+      </section>
+      <section id="organizar" class="panel" hidden>
+        <span class="seal" aria-hidden="true">✦</span>
+        <h2>Prepara el sorteo</h2>
+        <p class="intro">Reúne las inscripciones de tu familia, incluida la tuya si participas.</p>
+        <form id="draw-form">
+          <label for="entries">Archivos de inscripción</label>
+          <input id="entries" type="file" accept=".json,application/json" multiple required>
+          <fieldset id="couples" hidden>
+            <legend>Parejas que se excluyen entre sí</legend>
+            <div id="pair-list"></div>
+            <button class="link" id="add-pair" type="button">+ Agregar pareja</button>
+          </fieldset>
+          <button>Generar sorteo cifrado <span aria-hidden="true">↗</span></button>
+          <p class="status" role="status"></p>
+        </form>
+        <div class="downloads" id="draw-download" hidden>
+          <div><a id="draw-link">Descargar sorteo.json</a><small>Publica este archivo en la raíz del sitio para abrir el intercambio.</small></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer>✦ Hecho para compartir en familia</footer>
+  <dialog id="result" aria-labelledby="result-name">
+    <button class="close" type="button" aria-label="Cerrar">×</button>
+    <div class="confetti" aria-hidden="true"></div>
+    <div class="reveal-content">
+      <p class="eyebrow" id="result-label">Tu regalo es para</p>
+      <div class="portrait"><img id="result-photo" alt="" hidden><span aria-hidden="true">✦</span></div>
+      <h2 id="result-name"></h2>
+      <p id="result-caption">Que quede entre tú y el regalo.</p>
+    </div>
+  </dialog>
+</body>
+</html>
